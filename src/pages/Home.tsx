@@ -10,27 +10,28 @@ import RoomCard3D from "@/components/RoomCard3D";
 import heroImage from "@/assets/optimized/hero-hotel.jpg";
 import banquetHallImage from "@/assets/banquet-hall.jpg";
 import { createWhatsAppUrl, getEventPlanningMessage, getStayInquiryMessage } from "@/lib/whatsapp";
+import { publicAsset } from "@/lib/utils";
 
 // Sample Room Data
 const ROOMS = [
   {
     title: "Deluxe King Room AC",
     description: "Our Mid-Premium Comfort Category room featuring clean modern interiors and all essential comfort amenities.",
-    image: "/images/rooms/royal-suite.jpg",
+    image: publicAsset("images/rooms/royal-suite.jpg"),
     features: ["1 King Size Bed (Up to 2 Adults, 1 Child)", "Air Conditioning & Free Wi-Fi", "LED TV & Attached Bathroom", "Hot and Cold Water"],
     price: "₹1,300/night",
   },
   {
     title: "Family Room",
     description: "Family Comfort Category with spacious interiors ideally suited for larger groups and families.",
-    image: "/images/rooms/twin-room.png",
+    image: publicAsset("images/rooms/twin-room.png"),
     features: ["2 Double Beds (Up to 4 Adults, 2 Children)", "Air Conditioning & Free Wi-Fi", "LED TV & Attached Bathroom", "Comfortable Bedding"],
     price: "₹1,800/night",
   },
   {
     title: "Deluxe King Room Non AC",
     description: "Budget-Friendly Category offering excellent ventilation, spacious area, and clean interiors.",
-    image: "/images/rooms/deluxe-room.jpg",
+    image: publicAsset("images/rooms/deluxe-room.jpg"),
     features: ["1 King Size Bed (Up to 2 Adults, 1 Child)", "Good Ventilation & Free Wi-Fi", "LED TV & Attached Bathroom", "Hot and Cold Water"],
     price: "₹1,000/night",
   }

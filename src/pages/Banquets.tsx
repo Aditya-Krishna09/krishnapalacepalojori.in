@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import banquetHallImage from "@/assets/banquet-hall.jpg";
 import { createWhatsAppUrl, getBanquetInquiryMessage } from "@/lib/whatsapp";
+import { publicAsset } from "@/lib/utils";
 
 const Banquets = () => {
   const features = [
@@ -76,7 +77,7 @@ const Banquets = () => {
             {/* Elite Hall */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12">
               <div className="order-1 lg:order-2">
-                <img alt="Elite banquet hall arranged for a celebration" className="rounded-lg shadow-2xl w-full h-[250px] md:h-[400px] object-cover" src="/images/hotel/elite-hall.jpg" loading="lazy" decoding="async" />
+                <img alt="Elite banquet hall arranged for a celebration" className="rounded-lg shadow-2xl w-full h-[250px] md:h-[400px] object-cover" src={publicAsset("images/hotel/elite-hall.jpg")} loading="lazy" decoding="async" />
               </div>
               <div className="order-2 lg:order-1 flex flex-col justify-center">
                 <div className="inline-block px-3 py-1.5 bg-gold/10 text-gold font-semibold rounded-full text-xs md:text-sm mb-3 md:mb-4 w-fit">Elite Hall</div>

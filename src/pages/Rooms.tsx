@@ -5,14 +5,15 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { createWhatsAppUrl, getStayInquiryMessage } from "@/lib/whatsapp";
+import { publicAsset } from "@/lib/utils";
 
-const roomImage = "/images/rooms/royal-suite.jpg";
+const roomImage = publicAsset("images/rooms/royal-suite.jpg");
 
 const ALL_ROOMS = [
   {
     title: "Deluxe King Room AC",
     description: "Our Mid-Premium Comfort Category room featuring clean modern interiors and all essential comfort amenities.",
-    image: "/images/rooms/royal-suite.jpg", // Using best image
+    image: publicAsset("images/rooms/royal-suite.jpg"),
     features: [
       "180 sq ft | 1 King Size Bed",
       "Up to 2 Adults, 1 Child",
@@ -24,7 +25,7 @@ const ALL_ROOMS = [
   {
     title: "Deluxe King Room Non AC",
     description: "Budget-Friendly Category offering excellent ventilation and spacious comfort.",
-    image: "/images/rooms/deluxe-room.jpg",
+    image: publicAsset("images/rooms/deluxe-room.jpg"),
     features: [
       "180 sq ft | 1 King Size Bed",
       "Up to 2 Adults, 1 Child",
@@ -36,7 +37,7 @@ const ALL_ROOMS = [
   {
     title: "Family Room",
     description: "Family Comfort Category with spacious interiors ideally suited for larger groups and families.",
-    image: "/images/rooms/twin-room.png",
+    image: publicAsset("images/rooms/twin-room.png"),
     features: [
       "Spacious | 2 Double Beds",
       "Up to 4 Adults, 1-2 Children",
@@ -48,7 +49,7 @@ const ALL_ROOMS = [
   {
     title: "Standard Single Room",
     description: "Budget Solo Category providing a cozy, comfortable space with basic amenities for short stays.",
-    image: "/images/rooms/standard-room.jpg",
+    image: publicAsset("images/rooms/standard-room.jpg"),
     features: [
       "100 sq ft | 1 Single Bed",
       "1 Adult Occupancy",

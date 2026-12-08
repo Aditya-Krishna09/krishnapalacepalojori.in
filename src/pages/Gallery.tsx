@@ -16,6 +16,7 @@ import roomTwinImage from "@/assets/optimized/room-twin.jpg";
 import roomStandardImage from "@/assets/optimized/room-standard.jpg";
 import roomComfortImage from "@/assets/optimized/room-comfort.jpg";
 import banquetHallImage from "@/assets/banquet-hall.jpg";
+import { publicAsset } from "@/lib/utils";
 
 const Gallery = () => {
   const images = [
@@ -26,7 +27,7 @@ const Gallery = () => {
     { src: roomStandardImage, title: "Standard Room", category: "Rooms" },
     { src: roomComfortImage, title: "Comfort Room", category: "Rooms" },
     { src: banquetHallImage, title: "Grand Banquet Hall", category: "Events" },
-    { src: "/images/hotel/elite-hall.jpg", title: "Elite Banquet Hall", category: "Events" },
+    { src: publicAsset("images/hotel/elite-hall.jpg"), title: "Elite Banquet Hall", category: "Events" },
   ];
   const [selectedImage, setSelectedImage] = useState<(typeof images)[number] | null>(null);
 

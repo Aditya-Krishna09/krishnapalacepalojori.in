@@ -66,7 +66,7 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter basename={import.meta.env.BASE_URL} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop lenisRef={lenisRef} />
           <Suspense fallback={<div className="min-h-screen bg-background" role="status">Loading page...</div>}>
             <Routes>
