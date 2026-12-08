@@ -5,9 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
+import PageBanner from "@/components/PageBanner";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import heroImage from "@/assets/optimized/hero-hotel.jpg";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -35,13 +37,11 @@ const Contact = () => {
     <div className="min-h-screen">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="relative h-[40vh] md:h-[50vh] flex items-center justify-center overflow-hidden mt-16 md:mt-20 bg-primary">
-        <div className="relative z-10 container mx-auto px-5 text-center animate-fade-in-up">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl font-bold text-primary-foreground mb-3 md:mb-4">Contact Us</h1>
-          <p className="text-base md:text-xl text-gold-light">We're Here to Help You</p>
-        </div>
-      </section>
+      <PageBanner
+        title="Contact Us"
+        description="We're Here to Help You"
+        image={heroImage}
+      />
 
       {/* Contact Information & Form */}
       <section className="py-12 md:py-20">
