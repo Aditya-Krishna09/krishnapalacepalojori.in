@@ -28,4 +28,4 @@ Pushing to `main` runs `.github/workflows/deploy.yml` and publishes the site to:
 
 `https://aditya-krishna09.github.io/krishnapalacepalojori.in/`
 
-The production build uses the repository subpath as its Vite base, and the workflow publishes `404.html` so direct visits and refreshes on client-side routes continue to work. The workflow configures GitHub Pages for Actions deployments.
+The production build uses the repository subpath as its Vite base. GitHub Pages builds use hash-based client-side routes so page navigation and refreshes work without server-side rewrite support. The workflow configures GitHub Pages for Actions deployments.

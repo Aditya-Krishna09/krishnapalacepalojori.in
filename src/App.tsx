@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useRef, type MutableRefObject } from "react";
 import Lenis from "lenis";
 
@@ -15,6 +15,7 @@ const Gallery = lazy(() => import("./pages/Gallery"));
 const Contact = lazy(() => import("./pages/Contact"));
 const LegalPage = lazy(() => import("./pages/Legal"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PagesRouter = import.meta.env.BASE_URL === "/" ? BrowserRouter : HashRouter;
 
 const ScrollToTop = ({ lenisRef }: { lenisRef: MutableRefObject<Lenis | null> }) => {
   const { pathname } = useLocation();
@@ -66,7 +67,7 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter basename={import.meta.env.BASE_URL} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <PagesRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop lenisRef={lenisRef} />
           <Suspense fallback={<div className="min-h-screen bg-background" role="status">Loading page...</div>}>
             <Routes>
@@ -81,7 +82,7 @@ const App = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </BrowserRouter>
+        </PagesRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );
