@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Krishna Palace Design System - Premium Hotel & Banquet */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 98%;
+    --gold: 43 45% 46%; /* #A68945 */
+    --gold-light: 44 48% 59%; /* #C5A967 */
+    --gold-dark: 42 45% 36%; /* #846B31 */
+    --cream: 0 0% 98%; /* #F9F9F9 */
+    --cream-dark: 0 0% 95%; /* #F2F2F2 */
+    --secondary: 0 0% 10%; /* #1A1A1A */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 43 45% 95%;
+    --accent-foreground: 0 0% 10%;
+    --border: 0 0% 90%;
+    --input: 0 0% 92%;
+    --ring: 43 45% 46%;
+    --gradient-gold: linear-gradient(135deg, #A68945, #C5A967);
+    --gradient-black: linear-gradient(180deg, #111111, #1A1A1A);
+    --gradient-overlay: linear-gradient(180deg, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+    --shadow-premium: 0 20px 50px -12px rgba(0, 0, 0, 0.3);
+    --shadow-gold: 0 8px 32px -8px rgba(166, 137, 69, 0.3);
+    --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s ease;
+    --radius: 0.5rem;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Better touch targets on mobile */
+  a, button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent horizontal overflow on mobile */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .bg-card .text-muted-foreground,
+  .bg-accent .text-muted-foreground,
+  .bg-muted .text-muted-foreground,
+  .bg-popover .text-muted-foreground,
+  .bg-white .text-muted-foreground {
+    color: #5f5f5f;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .text-gold {
+    @apply text-[hsl(var(--gold))];
+  }
+  
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out;
+  }
+  
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1 md:hover:-translate-y-2;
+  }
+  
+  .hover-glow {
+    @apply transition-shadow duration-300 hover:shadow-[0_8px_32px_-8px_rgba(212,175,55,0.4)];
+  }
+  
+  .hover-gold {
+    @apply transition-colors duration-300 hover:text-[hsl(var(--gold))];
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
